@@ -1,0 +1,7 @@
+.idea/
+node_modules/
+.env
+dist/
+.DS_Store
+.env.*
+!.env.example
