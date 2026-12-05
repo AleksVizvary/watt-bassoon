@@ -1,0 +1,84 @@
+.dashboard {
+  /* Marginesy rosną na większym ekranie, ale mają swoje granice. */
+  width: min(calc(100% - 2 * clamp(16px, 3vw, 48px)), 2400px);
+  min-height: 5npm install bootstrap @50svh;
+  margin: 0 auto;
+  padding: clamp(16px, 2vw, 32px) 0;
+
+  align-content: center;
+
+  display: grid;
+  gap: clamp(12px, 1.2vw, 20px);
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1.7fr)
+    minmax(0, 2fr);
+
+  /*
+    Rozmiary startowe dla pustych sekcji.
+    Sekcje mogą rosnąć, gdy dodasz zawartość.
+  */
+  grid-template-rows:
+    minmax(110px, auto)
+    minmax(260px, auto)
+    minmax(220px, auto)
+    minmax(70px, auto);
+
+  grid-template-areas:
+    "header   header    header"
+    "energy   planner   chargers"
+    "energy   calendar  calendar"
+    "summary  summary   summary";
+}
+
+/* Ramki widoczne na czas budowania szkieletu. */
+.dashboard > div {
+  min-width: 0;
+  padding: clamp(16px, 1.5vw, 24px);
+  border: 1px solid black;
+  background: white;
+}
+
+.dashboard__header {
+  grid-area: header;
+}
+
+.dashboard__energy {
+  grid-area: energy;
+}
+
+.dashboard__planner {
+  grid-area: planner;
+}
+
+.dashboard__chargers {
+  grid-area: chargers;
+}
+
+.dashboard__calendar {
+  grid-area: calendar;
+}
+
+.dashboard__summary {
+  grid-area: summary;
+}
+
+/* Na wąskim ekranie: jedna kolumna. */
+@media (max-width: 800px) {
+  .dashboard {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas:
+      "header"
+      "energy"
+      "planner"
+      "chargers"
+      "calendar"
+      "summary";
+  }
+
+  .dashboard > div {
+    min-height: 100px;
+  }
+}

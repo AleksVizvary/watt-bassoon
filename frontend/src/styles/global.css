@@ -1,0 +1,26 @@
+/* Szerokość elementu uwzględnia padding i obramowanie. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  color: #24242a;
+  background: #f8f8f6;
+}
+
+/* Przyciski i pola formularza dziedziczą czcionkę strony. */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
