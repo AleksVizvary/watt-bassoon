@@ -1,12 +1,5 @@
-function Dashboard() {
-  return (
-    <div>
-      <Header />
-      <EnergyMix />
-      <ChargingPlanner />
-      <ChargerList />
-      <ChargingCalendar />
-      <BookingSummary />
-    </div>
-  );
+import Dashboard from "./src/pages/Dashboard";
+
+export default function App() {
+  return <Dashboard />;
 }
