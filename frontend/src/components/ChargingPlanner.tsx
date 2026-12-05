@@ -53,6 +53,7 @@ export default function ChargingPlanner({ onResult }: ChargingPlannerProps) {
         onResult={onResult}
       />
     </div>
+
   );
 }
 
