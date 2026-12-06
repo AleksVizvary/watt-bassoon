@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { getChargers } from "../src/chargers.ts";
+import { getChargers } from "../src/chargerQueries.ts";
 import { pool } from "../db/database.ts";
 
 test("Gets chargers from the database", async function () {
