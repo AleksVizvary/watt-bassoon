@@ -1,5 +1,7 @@
-export const chargers = [
-	{ id: 1, name: "Charger 1", location: "Adres 1" },
-	{ id: 2, name: "Charger 2", location: "Adres 2" },
-	{ id: 2, name: "Charger 2", location: "Adres 3" },
-]
+import { pool } from "../db/database.ts";
+
+export async function getChargers() {
+    const result = await pool.query("SELECT * FROM charger");
+
+    return result.rows;
+}

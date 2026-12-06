@@ -1,7 +1,8 @@
 .idea/
 node_modules/
-.env
+backend/.env
 dist/
 .DS_Store
-.env.*
-!.env.example
+backend/.env.example
+!backend/.env.example
+frontend/.env

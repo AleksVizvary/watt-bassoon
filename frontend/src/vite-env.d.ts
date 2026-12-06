@@ -1,1 +1,1 @@
-/// <reference types="vite/client" />s
+/// <reference types="vite/client" />
