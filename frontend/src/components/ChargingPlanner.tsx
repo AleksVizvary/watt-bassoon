@@ -2,11 +2,7 @@ import { useState } from "react";
 import "../styles/ChargingPlanner.css";
 import { LoadCleanestWindowData } from "../api/backendApi";
 
-export type CleanestWindow = {
-    start: string;
-    end: string;
-    averageCleanEnergy: number;
-};
+import type { CleanestWindow } from "../types/types";
 
 type ChargingPlannerProps = {
     onResult: (result: CleanestWindow | null) => void;

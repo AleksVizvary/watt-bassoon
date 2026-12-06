@@ -1,5 +1,5 @@
-import type { Charger } from "../components/ChargerList.tsx";
-import type { CleanestWindow } from "../components/ChargingPlanner.tsx";
+import type { BookedDate, Charger, CleanestWindow } from "../types/types";
+import { getOwnerToken } from "../utilities/session";
 
 const apiUrl = import.meta.env.VITE_API_URL;
 
@@ -15,9 +15,7 @@ export async function LoadChargersData() {
 }
 
 export async function LoadCleanestWindowData(selectedHours: number) {
-    const response = await fetch(
-        `${apiUrl}/api/cleanest-window?hours=${selectedHours}`,
-    );
+    const response = await fetch(`${apiUrl}/api/cleanest-window?hours=${selectedHours}`);
 
     if (!response.ok) {
         throw new Error("Błąd backendu");
@@ -25,4 +23,36 @@ export async function LoadCleanestWindowData(selectedHours: number) {
 
     const result: CleanestWindow | null = await response.json();
     return result;
+}
+
+export async function LoadBookedDates(chargerID: number) {
+    const response = await fetch(`${apiUrl}/api/reservations?chargerId=${chargerID}`);
+
+    if (!response.ok) {
+        throw new Error("Błąd backendu");
+    }
+
+    const result: BookedDate[] = await response.json();
+    return result;
+}
+
+export async function SaveReservation(chargerId: number, start: string, end: string) {
+    const response = await fetch(`${apiUrl}/api/reservations`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            chargerId,
+            ownerToken: getOwnerToken(),
+            start,
+            end,
+        }),
+    });
+
+    if (response.status === 409) {
+        throw new Error("Ten termin jest już zajęty.");
+    }
+
+    if (!response.ok) {
+        throw new Error("Nie udało się zapisać rezerwacji.");
+    }
 }

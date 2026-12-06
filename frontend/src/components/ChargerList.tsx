@@ -1,58 +1,61 @@
-import { useEffect, useState } from "react";
+import { ReactElement, useEffect, useState } from "react";
+import { LoadChargersData } from "../api/backendApi";
+import type { Charger } from "../types/types";
+
 import "../styles/ChargerList.css";
 
-import { LoadChargersData } from "../api/backendApi";
-
-type SelectingStateProps = {
-    selectedState: boolean;
+type ChargerListProps = {
+    selectedCharger: number | null;
+    onSelectCharger: (id: number) => void;
 };
 
-export type Charger = {
-    id: number;
-    name: string;
-    location: string;
-};
+export default function ChargerList({
+    selectedCharger,
+    onSelectCharger,
+}: ChargerListProps) {
+    const [chargers, setCharger] = useState<Charger[]>([]);
 
-export default function ChargerList() {
-    const [selectedName, setSelectedName] = useState<string | null>(null);
-    const [chargers, setChargers] = useState<Charger[]>([]);
+    function ExistingChargers() {
+        LoadChargersData().then(setCharger).catch(console.error);
+    }
 
+    useEffect(ExistingChargers, []);
+    const chargerOptions: ReactElement[] = [];
+    for (const charger of chargers) {
+        chargerOptions.push(
+            <ChargerOption
+                key={charger.id}
+                id={charger.id}
+                name={charger.location}
+                selected={selectedCharger === charger.id}
+                onSelect={onSelectCharger}
+            />,
+        );
+    }
     return (
         <div>
             <h2>ChargerList</h2>
-            <ChargerOption
-                name={"Luton"}
-                selected={selectedName === "Luton"}
-                onSelect={setSelectedName}
-            />
-            <ChargerOption
-                name={"Heathrow"}
-                selected={selectedName === '"Heathrow"'}
-                onSelect={setSelectedName}
-            />
-            <ChargerOption
-                name={"City"}
-                selected={selectedName === "City"}
-                onSelect={setSelectedName}
-            />
+            <p>Wybierz ładowarkę</p>
+            {chargerOptions}
         </div>
     );
 }
 
 type ChargerOptionProps = {
+    id: number;
     name: string;
     selected: boolean;
-    onSelect: (name: string) => void;
+    onSelect: (id: number) => void;
 };
 
-function ChargerOption({ name, selected, onSelect }: ChargerOptionProps) {
+function ChargerOption({ id, name, selected, onSelect }: ChargerOptionProps) {
     return (
         <button
             type="button"
             className={`duration-option ${selected ? "selected" : ""}`}
             aria-pressed={selected}
             onClick={() => {
-                onSelect(name);
+                onSelect(id);
                 console.log(`Szukam ladowarki na ${name}`);
             }}
         >
