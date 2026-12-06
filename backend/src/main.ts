@@ -1,7 +1,7 @@
 import { createServer } from "node:http";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { findCleanestWindow } from "./findCleanestWindow.ts";
-
+import { getChargers } from "./chargers.ts";
 createServer(handleRequest).listen(3000, () => {
     console.log("Backend działa: http://localhost:3000");
 });
@@ -12,12 +12,38 @@ async function handleRequest(req: IncomingMessage, res: ServerResponse) {
 
     const url = new URL(req.url ?? "/", "http://localhost:3000");
 
-    if (req.method !== "GET" || url.pathname !== "/api/cleanest-window") {
-        res.writeHead(404);
-        res.end("Nie znaleziono endpointu");
+    if (req.method === "GET" && url.pathname === "/api/chargers") {
+        await handleChargerRequest(res);
         return;
     }
 
+    if (req.method === "GET" && url.pathname === "/api/cleanest-window") {
+        await handleCleanestDayRequest(res, url);
+        return;
+    }
+
+    res.writeHead(404);
+    res.end("Nie znaleziono endpointu");
+}
+
+async function handleChargerRequest(res: ServerResponse<IncomingMessage>) {
+    try {
+        const chargers = await getChargers();
+
+        res.writeHead(200, { "Content-Type": "application/json" });
+        res.end(JSON.stringify(chargers));
+    } catch (error) {
+        console.error(error);
+
+        res.writeHead(500, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ error: "Nie udało się pobrać ładowarek." }));
+    }
+}
+
+async function handleCleanestDayRequest(
+    res: ServerResponse<IncomingMessage>,
+    url: URL,
+) {
     const hours = Number(url.searchParams.get("hours"));
 
     if (!Number.isInteger(hours) || hours < 1 || hours > 6) {
