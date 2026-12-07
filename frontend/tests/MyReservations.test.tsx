@@ -13,6 +13,7 @@ vi.mock("../src/api/backendApi", function () {
         LoadMyReservations: vi.fn(),
         LoadChargersData: vi.fn(),
         LoadBookedDates: vi.fn(),
+        LoadEnergyMix: vi.fn().mockResolvedValue([]),
         LoadCleanestWindowData: vi.fn(),
         SaveReservation: vi.fn(),
     };
