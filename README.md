@@ -2,7 +2,9 @@
 
 A web app for finding a cleaner time to charge an electric vehicle using the UK Carbon Intensity API.
 
-![Watt Bassoon application](docs/view.png)
+![Watt Bassoon in dark mode](docs/presentation-dark-mode.png)
+
+![Watt Bassoon in light mode](docs/presentation-light-mode.png)
 
 The project is a work in progress.
 
