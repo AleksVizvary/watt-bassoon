@@ -1,6 +1,7 @@
 import { ReactElement, useEffect, useState } from "react";
 import { LoadChargersData } from "../api/backendApi";
 import type { Charger } from "../types/types";
+import { showError } from "../utilities/errorUtils";
 
 import "../styles/ChargerList.css";
 
@@ -16,7 +17,11 @@ export default function ChargerList({
     const [chargers, setCharger] = useState<Charger[]>([]);
 
     function ExistingChargers() {
-        LoadChargersData().then(setCharger).catch(console.error);
+        LoadChargersData()
+            .then(setCharger)
+            .catch(function (error) {
+                showError(error, "Nie udało się pobrać ładowarek.");
+            });
     }
 
     useEffect(ExistingChargers, []);

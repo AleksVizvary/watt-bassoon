@@ -1,6 +1,7 @@
 import { useState } from "react";
 import "../styles/ChargingPlanner.css";
 import { LoadCleanestWindowData } from "../api/backendApi";
+import { showError } from "../utilities/errorUtils";
 
 import type { CleanestWindow } from "../types/types";
 
@@ -112,7 +113,6 @@ async function handleFindCleanestWindow({
             alert("Nie znaleziono pełnego okna w dostępnych danych.");
         }
     } catch (error) {
-        console.error(error);
-        alert("Nie udało się znaleźć okna. Sprawdź, czy backend działa.");
+        showError(error, "Nie udało się znaleźć najczystszego okna.");
     }
 }

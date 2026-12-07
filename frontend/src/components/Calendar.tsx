@@ -2,6 +2,7 @@ import { ReactElement, useEffect, useState } from "react";
 import { LoadBookedDates } from "../api/backendApi";
 import type { BookedDate, CleanestWindow } from "../types/types";
 import { addDays, getBookedSlots, getCleanestSlots, londonParts } from "../utilities/calendarUtils";
+import { showError } from "../utilities/errorUtils";
 
 type ChargingCalendarProps = {
     cleanestWindow: CleanestWindow | null;
@@ -17,7 +18,7 @@ function fetchBookedDates(selectedCharger: number, setBookedDates: (value: ((pre
             if (current) setBookedDates(dates);
         })
         .catch((error) => {
-            if (current) console.error(error);
+            if (current) showError(error, "Nie udało się pobrać zajętych terminów.");
         });
 
     return () => {

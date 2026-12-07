@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { ReactElement } from "react";
 import { CancelReservation, LoadMyReservations } from "../api/backendApi";
 import type { Reservation } from "../types/types";
+import { showError } from "../utilities/errorUtils";
 
 type MyReservationsProps = {
     onClose: () => void;
@@ -23,9 +24,9 @@ export default function MyReservations({ onClose, onCancelled }: MyReservationsP
             setReservations(result);
             setError(null);
         } catch (error) {
-            console.error(error);
             setReservations(null);
             setError("Nie udało się pobrać rezerwacji.");
+            showError(error, "Nie udało się pobrać rezerwacji.");
         }
     }
 
@@ -36,8 +37,7 @@ export default function MyReservations({ onClose, onCancelled }: MyReservationsP
             await CancelReservation(id);
             alert("Rezerwacja anulowana.");
         } catch (error) {
-            console.error(error);
-            alert("Nie udało się potwierdzić anulowania. Sprawdź listę.");
+            showError(error, "Nie udało się potwierdzić anulowania. Sprawdź listę.");
         }
 
         await loadReservations();

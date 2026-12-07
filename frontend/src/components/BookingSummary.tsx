@@ -1,5 +1,6 @@
 import { findStartEnd } from "../utilities/bookingUtils";
 import { SaveReservation } from "../api/backendApi";
+import { showError } from "../utilities/errorUtils";
 
 type BookingSummaryProp = {
     selectedCharger: number | null;
@@ -19,8 +20,13 @@ export default function BookingSummary({ selectedCharger, selectedSlots, onBooke
             onBooked();
             alert("Rezerwacja zapisana!");
         } catch (error) {
-            console.error(error);
-            alert(error instanceof Error ? error.message : "Nie udało się zapisać rezerwacji.");
+            let message = "Nie udało się potwierdzić rezerwacji. Sprawdź swoje rezerwacje.";
+
+            if (error instanceof Error && error.message === "Ten termin jest już zajęty.") {
+                message = error.message;
+            }
+
+            showError(error, message);
         }
     }
     return (
