@@ -13,26 +13,21 @@ function findMinMax(selectedSlots: string[]) {
     if (selectedSlots.length < 2) {
         return;
     }
-    let max_date = datetime(selectedSlots[0]);
-    let min_date = max_date;
-
     let max = milisecs(selectedSlots[0]);
-    let min = milisecs(selectedSlots[0]);
-    if (max === undefined || min === undefined) return;
+    if (max === undefined) return;
+    let min = max;
 
     for (const slot of selectedSlots) {
-        let time = milisecs(slot);
+        const time = milisecs(slot);
         if (time === undefined) return;
         if (time > max) {
-            max_date = datetime(slot);
             max = time;
         } else if (time < min) {
-            min_date = datetime(slot);
             min = time;
         }
     }
 
-    return { min_date, max_date, min, max };
+    return { min, max };
 }
 
 function milisecs(slot: string) {
@@ -54,11 +49,4 @@ function milisecs(slot: string) {
     // Godzina może nie istnieć albo wystąpić dwa razy przy zmianie czasu.
     if (matches.length !== 1) return;
     return matches[0];
-}
-
-function datetime(slot: string) {
-    if (slot.length < 12) {
-        return;
-    }
-    return [slot.slice(0, 10), Number(slot.slice(11))];
 }
