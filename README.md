@@ -84,7 +84,9 @@ The frontend tests cover charger selection, the calendar, the charging planner, 
 
 The frontend and backend are independent npm packages, each with its own `package.json`, lockfile and dependencies. Install each package separately. The root package contains Prettier and commands that start or build the frontend.
 
-For deployment, configure the backend port and allowed frontend origin, and set `VITE_API_URL` to the deployed backend URL. The current backend configuration is for local development. On Render, set the backend Root Directory to `backend`, the Build Command to `npm ci` and the Start Command to `npm start`. The frontend can be deployed as a Static Site with Root Directory `frontend`, Build Command `npm ci && npm run build` and Publish Directory `dist`. Configure the backend port and CORS before deploying.
+For deployment, the backend reads `PORT` (default: `3000`) and `FRONTEND_URL` (default: `http://localhost:5173`). Set `FRONTEND_URL` to the frontend origin, including `https://` and without a trailing slash. Set `VITE_API_URL` in the frontend build environment to the deployed backend URL.
+
+On Render, leave Root Directory empty, use `npm ci` as the backend Build Command and `node backend/src/server.ts` as the Start Command. Set `NODE_VERSION=26`, `TZ=Europe/London`, `FRONTEND_URL` and the database variables from `backend/.env.example`. Render provides `PORT` automatically.
 
 The cleanest-window algorithm compares consecutive half-hour intervals in the next 48 hours and selects the window with the highest average share of clean energy. It skips incomplete, non-consecutive and past intervals.
 

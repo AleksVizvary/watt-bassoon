@@ -128,3 +128,16 @@ test("Allows the browser to send the owner token and DELETE requests", async fun
     assert.match(response.headers.get("access-control-allow-methods") ?? "", /DELETE/);
     assert.match(response.headers.get("access-control-allow-headers") ?? "", /X-Owner-Token/i);
 });
+
+test("Uses the configured frontend origin for CORS", async function () {
+    const previous = process.env.FRONTEND_URL;
+    process.env.FRONTEND_URL = "https://watt-bassoon.example";
+    try {
+        const response = await fetch(apiUrl, { method: "OPTIONS" });
+        assert.equal(response.status, 204);
+        assert.equal(response.headers.get("access-control-allow-origin"), process.env.FRONTEND_URL);
+    } finally {
+        if (previous === undefined) delete process.env.FRONTEND_URL;
+        else process.env.FRONTEND_URL = previous;
+    }
+});
