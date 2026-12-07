@@ -29,7 +29,9 @@ The project has been run locally with Node.js 26.
 Install dependencies:
 
 ```bash
-npm install
+npm ci
+npm --prefix backend ci
+npm --prefix frontend ci
 ```
 
 Create `backend/.env` and `frontend/.env` using the respective `.env.example` files, then fill in the required values.
@@ -57,20 +59,20 @@ Open the address shown in the terminal, usually `http://localhost:5173`.
 Check TypeScript in both applications:
 
 ```bash
-npx tsc -p frontend/tsconfig.json
-npx tsc -p backend/tsconfig.json
+npm --prefix frontend run check
+npm --prefix backend run check
 ```
 
 Frontend:
 
 ```bash
-npx vitest run frontend/tests
+npm --prefix frontend test
 ```
 
 Backend:
 
 ```bash
-node --test backend/tests/findCleanestWindow.test.ts backend/tests/reservations.test.ts backend/tests/myReservations.test.ts
+npm --prefix backend test
 node --env-file=backend/.env --test backend/tests/database.test.ts
 ```
 
@@ -80,9 +82,9 @@ The frontend tests cover charger selection, the calendar, the charging planner, 
 
 ## Design decisions
 
-The frontend and backend are separate npm workspaces in one repository. Each has its own `package.json`; the root `package.json` contains shared tools and commands. Run `npm install` from the root to install both.
+The frontend and backend are independent npm packages, each with its own `package.json`, lockfile and dependencies. Install each package separately. The root package contains Prettier and commands that start or build the frontend.
 
-For deployment, configure the backend port and allowed frontend origin, and set `VITE_API_URL` to the deployed backend URL. The current backend configuration is for local development.
+For deployment, configure the backend port and allowed frontend origin, and set `VITE_API_URL` to the deployed backend URL. The current backend configuration is for local development. On Render, set the backend Root Directory to `backend`, the Build Command to `npm ci` and the Start Command to `npm start`. The frontend can be deployed as a Static Site with Root Directory `frontend`, Build Command `npm ci && npm run build` and Publish Directory `dist`. Configure the backend port and CORS before deploying.
 
 The cleanest-window algorithm compares consecutive half-hour intervals in the next 48 hours and selects the window with the highest average share of clean energy. It skips incomplete, non-consecutive and past intervals.
 
