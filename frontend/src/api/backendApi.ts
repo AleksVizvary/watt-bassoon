@@ -7,7 +7,7 @@ export async function LoadChargersData() {
     const response = await fetch(`${apiUrl}/api/chargers`);
 
     if (!response.ok) {
-        throw new Error("Nie udalo sie pobrac listy ladowarek");
+        throw new Error("Nie udało się pobrać ładowarek.");
     }
 
     const chargers: Charger[] = await response.json();
@@ -18,7 +18,7 @@ export async function LoadCleanestWindowData(selectedHours: number) {
     const response = await fetch(`${apiUrl}/api/cleanest-window?hours=${selectedHours}`);
 
     if (!response.ok) {
-        throw new Error("Błąd backendu");
+        throw new Error("Nie udało się pobrać najczystszego okna.");
     }
 
     const result: CleanestWindow | null = await response.json();
@@ -29,7 +29,7 @@ export async function LoadBookedDates(chargerID: number) {
     const response = await fetch(`${apiUrl}/api/reservations?chargerId=${chargerID}`);
 
     if (!response.ok) {
-        throw new Error("Błąd backendu");
+        throw new Error("Nie udało się pobrać zajętych terminów.");
     }
 
     const result: BookedDate[] = await response.json();

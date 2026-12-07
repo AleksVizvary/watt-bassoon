@@ -11,7 +11,7 @@ type ChargingCalendarProps = {
     setSelectedSlots: (selectedSlots: string[]) => void;
 };
 
-function fetchBookedDates(selectedCharger: number, setBookedDates: (value: ((prevState: BookedDate[] | null) => BookedDate[] | null) | BookedDate[] | null) => void) {
+function fetchBookedDates(selectedCharger: number, setBookedDates: (dates: BookedDate[]) => void) {
     let current = true;
     LoadBookedDates(selectedCharger)
         .then((dates) => {
@@ -44,7 +44,6 @@ export function Calendar({ cleanestWindow, selectedCharger, selectedSlots, setSe
 
         const next = slot === 47 ? `${addDays(date, 1)}-0` : `${date}-${slot + 1}`;
 
-        // Odklikanie wybranego kafelka
         if (selectedSlots.includes(key)) {
             // Nie usuwaj środka przedziału, bo powstałaby przerwa.
             if (selectedSlots.includes(previous) && selectedSlots.includes(next)) return;
@@ -100,9 +99,9 @@ export function Calendar({ cleanestWindow, selectedCharger, selectedSlots, setSe
 type CalendarDayProps = {
     name: string;
     date: string;
-    cleanestSlots: Set<string>; // najczystsze okno
+    cleanestSlots: Set<string>;
     bookedSlots: Set<string>;
-    selectedSlots: string[]; // kafelki wybrane przez użytkownika
+    selectedSlots: string[];
     onSelectSlot: (slot: string) => void;
     availabilityReady: boolean;
 };

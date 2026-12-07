@@ -18,8 +18,6 @@ test("Finds a charging window using real API data", async () => {
 
     const result = await findCleanestWindow(1, from, to);
 
-    console.log("Wynik z API:", result);
-
     assert.notEqual(result, null);
 });
 

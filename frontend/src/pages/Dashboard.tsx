@@ -6,7 +6,7 @@ import { Calendar as ChargingCalendar } from "../components/Calendar";
 import BookingSummary from "../components/BookingSummary";
 import { useState } from "react";
 
-import type { BookedDate, CleanestWindow } from "../types/types";
+import type { CleanestWindow } from "../types/types";
 import "../styles/Dashboard.css";
 
 export default function Dashboard() {

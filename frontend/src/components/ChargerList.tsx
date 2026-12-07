@@ -3,7 +3,6 @@ import { LoadChargersData } from "../api/backendApi";
 import type { Charger } from "../types/types";
 import { showError } from "../utilities/errorUtils";
 
-
 type ChargerListProps = {
     selectedCharger: number | null;
     onSelectCharger: (id: number) => void;
@@ -58,10 +57,7 @@ function ChargerOption({ id, name, selected, onSelect }: ChargerOptionProps) {
             type="button"
             className={`duration-option ${selected ? "selected" : ""}`}
             aria-pressed={selected}
-            onClick={() => {
-                onSelect(id);
-                console.log(`Szukam ladowarki na ${name}`);
-            }}
+            onClick={() => onSelect(id)}
         >
             {name}
         </button>

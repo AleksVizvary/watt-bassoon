@@ -65,10 +65,7 @@ function DurationOption({ hours, selected, onSelect }: DurationOptionProps) {
             type="button"
             className={`duration-option ${selected ? "selected" : ""}`}
             aria-pressed={selected}
-            onClick={() => {
-                onSelect(hours);
-                console.log("Kliknięto ", hours);
-            }}
+            onClick={() => onSelect(hours)}
         >
             {hours} h
         </button>
