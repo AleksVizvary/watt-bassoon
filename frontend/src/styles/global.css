@@ -1,26 +1,67 @@
-/* Szerokość elementu uwzględnia padding i obramowanie. */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+:root {
+  color-scheme: light;
+  --page: #f8f8f6;
+  --surface: #fff;
+  --soft: #faf9fa;
+  --text: #29262f;
+  --muted: #6b6570;
+  --border: #dedbe1;
+  --wash: #e8dff1;
+  --purple: #51425f;
+  --purple-soft: #e9e1ef;
+  --on-purple: #fff;
+  --green: #346b52;
+  --green-soft: #edf5ef;
+  --disabled: #e9e7ea;
+  --booked: #e4dfe2;
 }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #19171d;
+    --surface: #25232a;
+    --soft: #2d2b33;
+    --text: #f4f1f5;
+    --muted: #bdb5c2;
+    --border: #46414c;
+    --wash: #352a40;
+    --purple: #cdb3dc;
+    --purple-soft: #4a3c55;
+    --on-purple: #241a2b;
+    --green: #8bd1ad;
+    --green-soft: #263d33;
+    --disabled: #37353d;
+    --booked: #554a50;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
 
 body {
   margin: 0;
-  font-family:
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
-  color: #24242a;
-  background: #f8f8f6;
+  color: var(--text);
+  background: linear-gradient(120deg, var(--wash), transparent 65%) top / 100% 20rem no-repeat, var(--page);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.5;
 }
 
-/* Przyciski i pola formularza dziedziczą czcionkę strony. */
-button,
-input,
-select,
-textarea {
-  font: inherit;
+h1, h2, h3, p { margin: 0; }
+h2 { font-size: 1.2rem; font-weight: 650; }
+h3 { font-size: .95rem; font-weight: 650; }
+p { color: var(--muted); }
+button, input, select, textarea { font: inherit; }
+
+button {
+  padding: .6rem .9rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: .65rem;
+  cursor: pointer;
 }
+
+button:hover:not(:disabled) { border-color: var(--purple); }
+button:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
+button:disabled { cursor: not-allowed; opacity: .6; }
+button[aria-pressed="true"] { background: var(--purple-soft); border-color: var(--purple); }
