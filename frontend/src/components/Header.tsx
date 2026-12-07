@@ -19,7 +19,11 @@ export default function Header({ onReservationChange }: HeaderProps) {
 
     return (
         <header className="header">
-            <span>WattBassonn</span>
+            <div className="header__title">
+                <span>WattBassoon</span>
+                <h1>Plan ładowania</h1>
+                <p>Czas brytyjski</p>
+            </div>
 
             <button type="button" onClick={openReservations}>
                 Moje rezerwacje
