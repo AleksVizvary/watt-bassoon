@@ -1,4 +1,4 @@
-import type { BookedDate, Charger, CleanestWindow, Reservation } from "../types/types";
+import type { BookedDate, Charger, CleanestWindow, EnergyMixDay, Reservation } from "../types/types";
 import { getOwnerToken } from "../utilities/session";
 
 const apiUrl = import.meta.env.VITE_API_URL;
@@ -83,4 +83,15 @@ export async function CancelReservation(id: number) {
     if (!response.ok) {
         throw new Error("Nie udało się anulować rezerwacji.");
     }
+}
+
+export async function LoadEnergyMix() {
+    const response = await fetch(`${apiUrl}/api/energy-mix`);
+
+    if (!response.ok) {
+        throw new Error("Nie udało się pobrać miksu energii.");
+    }
+
+    const days: EnergyMixDay[] = await response.json();
+    return days;
 }
