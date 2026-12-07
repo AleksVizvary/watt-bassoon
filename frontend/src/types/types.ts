@@ -22,3 +22,12 @@ export type Reservation = {
     start_time: string;
     end_time: string;
 };
+
+export type EnergyMixDay = {
+    date: string;
+    mix: { fuel: string; perc: number }[];
+    cleanPercentage: number | null;
+    complete: boolean;
+    intervals: number;
+    expectedIntervals: number;
+};
