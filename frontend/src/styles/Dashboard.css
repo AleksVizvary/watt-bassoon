@@ -16,8 +16,8 @@
 
 .dashboard > div:not(.dashboard__header) {
   padding: clamp(1rem, 1.5vw, 1.5rem);
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: var(--surface-background);
+  border: 1px solid var(--border-color);
   border-radius: 1rem;
 }
 
@@ -39,8 +39,8 @@
 .primary-button {
   display: block;
   margin: .4rem 0 1rem;
-  color: var(--on-purple);
-  background: var(--purple);
+  color: var(--accent-text);
+  background: var(--accent-color);
 }
 .book-button { color: #fff; background: #315e49; }
 .primary-button:hover:not(:disabled), .book-button:hover:not(:disabled) { filter: brightness(1.1); }
@@ -59,40 +59,41 @@
   gap: .25rem .5rem;
   margin-top: .65rem;
   padding: .8rem;
-  background: var(--soft);
-  border: 1px solid var(--border);
+  background: var(--inner-card-background);
+  border: 1px solid var(--border-color);
   border-radius: .75rem;
 }
-.energy-day.best { background: var(--green-soft); border-color: var(--green); }
+.energy-day.best { background: var(--clean-background); border-color: var(--clean-color); }
 .energy-day h3, .energy-day .clean-share, .energy-day .data-status { grid-column: 1 / -1; }
 .energy-day p { font-size: .82rem; overflow-wrap: anywhere; }
 .energy-day .clean-share { margin: .15rem 0 .3rem; }
-.clean-share strong { color: var(--green); font-size: 1.25rem; }
+.clean-share strong { color: var(--clean-color); font-size: 1.25rem; }
 
 .calendar-legend { display: flex; flex-wrap: wrap; gap: .4rem .8rem; margin-bottom: 1rem; }
-.calendar-legend span { display: inline-flex; align-items: center; gap: .35rem; color: var(--muted); font-size: .8rem; }
+.calendar-legend span { display: inline-flex; align-items: center; gap: .35rem; color: var(--muted-text); font-size: .8rem; }
 .calendar-legend span::before {
   content: "";
   width: .9rem;
   height: .9rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: var(--surface-background);
+  border: 1px solid var(--border-color);
   border-radius: .2rem;
 }
-.calendar-legend span:nth-child(1)::before { box-shadow: inset 0 0 0 2px var(--green); }
-.calendar-legend span:nth-child(2)::before { background: var(--purple-soft); border-color: var(--purple); }
+.calendar-legend span:nth-child(1)::before { box-shadow: inset 0 0 0 2px var(--clean-color); }
+.calendar-legend span:nth-child(2)::before { background: var(--selected-background); border-color: var(--accent-color); }
 .calendar-legend span:nth-child(3)::before, .calendar-slot.booked:disabled {
-  background: repeating-linear-gradient(135deg, var(--booked) 0 3px, var(--border) 3px 4px);
+  background: repeating-linear-gradient(135deg, var(--booked-background) 0 3px, var(--border-color) 3px 4px);
 }
-.calendar-legend span:nth-child(4)::before { background: var(--disabled); }
+.calendar-legend span:nth-child(4)::before { background: var(--unavailable-background); }
+.calendar-legend span:nth-child(5)::before { background: var(--slot-available); }
 .calendar-day { margin-top: 1rem; }
 .calendar-day h3 { margin-bottom: .5rem; }
 .calendar-row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: .25rem; margin-bottom: .25rem; }
-.calendar-slot { min-width: 0; padding: clamp(.4rem, .8vh, .7rem) 0; border-radius: .3rem; font-size: clamp(.75rem, .75vw, .95rem); }
-.calendar-slot:disabled { color: var(--muted); background: var(--disabled); opacity: 1; }
-.calendar-slot.cleanest { box-shadow: inset 0 0 0 2px var(--green); }
-.calendar-slot.cleanest:not(:disabled) { background: var(--green-soft); }
-.calendar-slot[aria-pressed="true"]:not(:disabled) { background: var(--purple-soft); border-color: var(--purple); }
+.calendar-slot { background: var(--slot-available); min-width: 0; padding: clamp(.4rem, .8vh, .7rem) 0; border-radius: .3rem; font-size: clamp(.75rem, .75vw, .95rem); }
+.calendar-slot:disabled { color: var(--muted-text); background: var(--unavailable-background); opacity: 1; }
+.calendar-slot.cleanest { box-shadow: inset 0 0 0 2px var(--clean-color); }
+.calendar-slot.cleanest:not(:disabled) { background: var(--clean-background); }
+.calendar-slot[aria-pressed="true"]:not(:disabled) { background: var(--selected-background); border-color: var(--accent-color); }
 
 .dashboard__summary > div { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.2rem; }
 .dashboard__summary h2 { margin: 0; }
