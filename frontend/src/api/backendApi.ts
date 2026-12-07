@@ -1,4 +1,4 @@
-import type { BookedDate, Charger, CleanestWindow } from "../types/types";
+import type { BookedDate, Charger, CleanestWindow, Reservation } from "../types/types";
 import { getOwnerToken } from "../utilities/session";
 
 const apiUrl = import.meta.env.VITE_API_URL;
@@ -54,5 +54,33 @@ export async function SaveReservation(chargerId: number, start: string, end: str
 
     if (!response.ok) {
         throw new Error("Nie udało się zapisać rezerwacji.");
+    }
+}
+
+export async function LoadMyReservations() {
+    const response = await fetch(`${apiUrl}/api/my-reservations`, {
+        headers: {
+            "X-Owner-Token": getOwnerToken(),
+        },
+    });
+
+    if (!response.ok) {
+        throw new Error("Nie udało się pobrać rezerwacji.");
+    }
+
+    const reservations: Reservation[] = await response.json();
+    return reservations;
+}
+
+export async function CancelReservation(id: number) {
+    const response = await fetch(`${apiUrl}/api/my-reservations?id=${id}`, {
+        method: "DELETE",
+        headers: {
+            "X-Owner-Token": getOwnerToken(),
+        },
+    });
+
+    if (!response.ok) {
+        throw new Error("Nie udało się anulować rezerwacji.");
     }
 }
