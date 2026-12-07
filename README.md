@@ -2,11 +2,19 @@
 
 A web app for finding a cleaner time to charge an electric vehicle using the UK Carbon Intensity API.
 
+[Live demo](https://watt-bassoon.onrender.com/)
+
 ![Watt Bassoon in dark mode](docs/presentation-dark-mode.png)
 
 ![Watt Bassoon in light mode](docs/presentation-light-mode.png)
 
-The project is a work in progress.
+## Features
+
+- Energy mix for today, tomorrow and the day after, with the cleanest day highlighted.
+- Search for the cleanest charging window lasting 1–6 hours within the next 48 hours.
+- Charger availability and selection of consecutive half-hour slots.
+- Create, view and cancel reservations without an account.
+- Extras: a responsive layout and a theme based on the system's light or dark mode.
 
 ## Technologies
 
@@ -18,11 +26,9 @@ The project is a work in progress.
 
 ## Requirements
 
-- Node.js and npm
-- A PostgreSQL database
+- Node.js 26 and npm
+- A PostgreSQL database with SSL support
 - Internet connection to fetch energy data
-
-The project has been run locally with Node.js 26.
 
 ## Run locally
 
@@ -78,17 +84,34 @@ node --env-file=backend/.env --test backend/tests/database.test.ts
 
 One backend test uses the real API, so it requires an internet connection and can fail if the API is unavailable.
 
-The frontend tests cover charger selection, the calendar, the charging planner, the user identifier, and viewing and cancelling reservations. The backend tests cover the cleanest window and reservation requests. These checks cover selecting a valid time and handling unavailable slots. The database test requires a configured database.
+The frontend tests cover charger selection, the calendar, the charging planner, the user identifier, and viewing and cancelling reservations. The backend tests cover the cleanest window and reservation requests. These are the priority because errors in the calculation or reservation rules could recommend the wrong period or accept an invalid booking. The database test requires a configured database.
+
+Error messages and application behavior are described in [error scenarios](docs/error-scenarios.md).
+
+## Deployment
+
+The frontend and backend are hosted on Render, with PostgreSQL hosted on Neon. Deploy both services from `main`.
+
+| Setting | Backend (Web Service) | Frontend (Static Site) |
+| --- | --- | --- |
+| Root Directory | `backend` | `frontend` |
+| Build Command | `npm ci` | `npm ci && npm run build` |
+| Start Command | `npm start` | — |
+| Publish Directory | — | `dist` |
+
+Set `NODE_VERSION=26` for both services. For the backend, set `TZ=Europe/London`, the database variables listed in `backend/.env.example`, and `FRONTEND_URL` to the frontend origin, including `https://` and without a trailing slash. Let Render provide `PORT` automatically.
+
+For the frontend, set `VITE_API_URL` to the deployed backend URL before building. Keep database credentials in the backend environment only.
+
+The same code runs locally with the `.env` files described above. The backend defaults to port `3000` and allows the frontend origin `http://localhost:5173`.
 
 ## Design decisions
 
-The frontend and backend are independent npm packages, each with its own `package.json`, lockfile and dependencies. Install each package separately. The root package contains Prettier and commands that start or build the frontend.
-
-For deployment, the backend reads `PORT` (default: `3000`) and `FRONTEND_URL` (default: `http://localhost:5173`). Set `FRONTEND_URL` to the frontend origin, including `https://` and without a trailing slash. Set `VITE_API_URL` in the frontend build environment to the deployed backend URL.
-
-On Render, leave Root Directory empty, use `npm ci` as the backend Build Command and `node backend/src/server.ts` as the Start Command. Set `NODE_VERSION=26`, `TZ=Europe/London`, `FRONTEND_URL` and the database variables from `backend/.env.example`. Render provides `PORT` automatically.
+The frontend and backend are independent npm packages, each with its own `package.json`, lockfile and dependencies, so each application can be installed and deployed independently. Install each package separately. The root package contains Prettier and commands that start or build the frontend.
 
 The cleanest-window algorithm compares consecutive half-hour intervals in the next 48 hours and selects the window with the highest average share of clean energy. It skips incomplete, non-consecutive and past intervals.
+
+Clean energy includes biomass, nuclear, hydro, wind and solar generation.
 
 The daily energy mix is calculated from available half-hour intervals. Incomplete days are marked, and the cleanest day is chosen using the available data.
 
@@ -116,6 +139,6 @@ The `hours` parameter must be a whole number from 1 to 6.
 
 GET /api/reservations returns occupied intervals for the selected charger. POST /api/reservations creates a reservation using chargerId, ownerToken, start and end; dates include a time zone, for example UTC.
 
-GET and DELETE /api/my-reservations use the X-Owner-Token header to identify the owner. The identifier is stored in the browser's localStorage.
+GET and DELETE /api/my-reservations use the X-Owner-Token header to identify the owner. The identifier is stored in the browser's localStorage. Clearing browser data removes access to that owner's reservations from the browser.
 
 Energy data comes from the [Carbon Intensity API](https://carbonintensity.org.uk/).
