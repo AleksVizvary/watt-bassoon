@@ -34,6 +34,8 @@ npm install
 
 Create `backend/.env` and `frontend/.env` using the respective `.env.example` files, then fill in the required values.
 
+The frontend example connects to the local backend. The backend example contains a database host and user; set your database password in `backend/.env` and use your own database settings if needed. Do not commit `.env` files.
+
 For a new database, run `backend/db/init.sql` to create the tables and add three example chargers.
 
 Start the backend:
@@ -51,6 +53,13 @@ npm run dev
 Open the address shown in the terminal, usually `http://localhost:5173`.
 
 ## Run tests
+
+Check TypeScript in both applications:
+
+```bash
+npx tsc -p frontend/tsconfig.json
+npx tsc -p backend/tsconfig.json
+```
 
 Frontend:
 
@@ -71,7 +80,9 @@ The frontend tests cover charger selection, the calendar, the charging planner, 
 
 ## Design decisions
 
-The frontend and backend are separate applications in one repository.
+The frontend and backend are separate npm workspaces in one repository. Each has its own `package.json`; the root `package.json` contains shared tools and commands. Run `npm install` from the root to install both.
+
+For deployment, configure the backend port and allowed frontend origin, and set `VITE_API_URL` to the deployed backend URL. The current backend configuration is for local development.
 
 The cleanest-window algorithm compares consecutive half-hour intervals in the next 48 hours and selects the window with the highest average share of clean energy. It skips incomplete, non-consecutive and past intervals.
 
