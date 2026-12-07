@@ -63,13 +63,17 @@ node --env-file=backend/.env --test backend/tests/database.test.ts
 
 One backend test uses the real API, so it requires an internet connection and can fail if the API is unavailable.
 
-The frontend tests cover charger selection, the calendar, the charging planner, and the user identifier. The backend tests cover the cleanest window and reservation requests. These checks cover selecting a valid time and handling unavailable slots. The database test requires a configured database.
+The frontend tests cover charger selection, the calendar, the charging planner, the user identifier, and viewing and cancelling reservations. The backend tests cover the cleanest window and reservation requests. These checks cover selecting a valid time and handling unavailable slots. The database test requires a configured database.
 
 ## Design decisions
 
 The frontend and backend are separate applications in one repository.
 
-The cleanest-window algorithm compares consecutive half-hour intervals and selects the window with the highest average share of clean energy. It skips incomplete, non-consecutive and past intervals.
+The cleanest-window algorithm compares consecutive half-hour intervals in the next 48 hours and selects the window with the highest average share of clean energy. It skips incomplete, non-consecutive and past intervals.
+
+The daily energy mix is calculated from available half-hour intervals. Incomplete days are marked, and only complete days are compared when choosing the cleanest day.
+
+The frontend shows request errors to the user and logs their details in the browser console.
 
 The database uses a PostgreSQL exclusion constraint to prevent overlapping reservations for the same charger, including when multiple requests are handled at the same time. Users can create, view, and cancel their reservations.
 
@@ -83,11 +87,16 @@ The backend provides:
 GET /api/chargers
 GET /api/reservations?chargerId=1
 POST /api/reservations
+GET /api/my-reservations
+DELETE /api/my-reservations?id=1
 GET /api/cleanest-window?hours=3
+GET /api/energy-mix
 ```
 
 The `hours` parameter must be a whole number from 1 to 6.
 
 GET /api/reservations returns occupied intervals for the selected charger. POST /api/reservations creates a reservation using chargerId, ownerToken, start and end; dates include a time zone, for example UTC.
+
+GET and DELETE /api/my-reservations use the X-Owner-Token header to identify the owner. The identifier is stored in the browser's localStorage.
 
 Energy data comes from the [Carbon Intensity API](https://carbonintensity.org.uk/).
