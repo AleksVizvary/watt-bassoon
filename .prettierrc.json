@@ -1,7 +1,9 @@
 {
   "useTabs": false,
   "tabWidth": 4,
-  "printWidth": 85,
+  "printWidth": 400,
+  "objectWrap": "preserve",
+  "singleAttributePerLine": true,
   "semi": true,
   "singleQuote": false,
   "trailingComma": "all",

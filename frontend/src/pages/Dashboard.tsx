@@ -2,46 +2,74 @@ import Header from "../components/Header";
 import EnergyMix from "../components/EnergyMix";
 import ChargingPlanner from "../components/ChargingPlanner";
 import ChargerList from "../components/ChargerList";
-import ChargingCalendar from "../components/ChargingCalendar";
+import { Calendar as ChargingCalendar } from "../components/Calendar";
 import BookingSummary from "../components/BookingSummary";
 import { useState } from "react";
 
-type CleanestWindow = {
-  start: string;
-  end: string;
-  averageCleanEnergy: number;
-};
+import type { BookedDate, CleanestWindow } from "../types/types";
 import "../styles/Dashboard.css";
 
 export default function Dashboard() {
-  const [cleanestWindow, setCleanestWindow] = useState<CleanestWindow | null>(
-    null,
-  );
-  return (
-    <div className="dashboard">
-      <div className="dashboard__header">
-        <Header />
-      </div>
+    const [cleanestWindow, setCleanestWindow] = useState<CleanestWindow | null>(null);
+    const [selectedCharger, setSelectedCharger] = useState<number | null>(null);
+    const [selectedSlots, setSelectedSlots] = useState<string[]>([]);
+    const [calendarVersion, setCalendarVersion] = useState(0);
 
-      <div className="dashboard__energy">
-        <EnergyMix />
-      </div>
+    function nextVersion(version: number) {
+        return version + 1;
+    }
 
-      <div className="dashboard__planner">
-        <ChargingPlanner onResult={setCleanestWindow} />
-      </div>
+    function refreshCalendar() {
+        setSelectedSlots([]);
+        setCalendarVersion(nextVersion);
+    }
+    function selectCharger(id: number) {
+        if (id === selectedCharger) return;
 
-      <div className="dashboard__chargers">
-        <ChargerList />
-      </div>
+        setSelectedCharger(id);
+        setSelectedSlots([]);
+    }
+    return (
+        <div className="dashboard">
+            <div className="dashboard__header">
+                <Header onReservationChange={refreshCalendar} />
+            </div>
 
-      <div className="dashboard__calendar">
-        <ChargingCalendar cleanestWindow={cleanestWindow} />
-      </div>
+            <div className="dashboard__energy">
+                <EnergyMix />
+            </div>
 
-      <div className="dashboard__summary">
-        <BookingSummary />
-      </div>
-    </div>
-  );
+            <div className="dashboard__planner">
+                <ChargingPlanner onResult={setCleanestWindow} />
+                {cleanestWindow && <p>Początek: {new Date(cleanestWindow.start).toLocaleString("pl-PL", { timeZone: "Europe/London", dateStyle: "short", timeStyle: "short" })}</p>}
+                {cleanestWindow && <p>Koniec: {new Date(cleanestWindow.end).toLocaleString("pl-PL", { timeZone: "Europe/London", dateStyle: "short", timeStyle: "short" })}</p>}
+                {cleanestWindow && <p>Średni udział czystej energii: {cleanestWindow.averageCleanEnergy.toFixed(1)}%</p>}
+            </div>
+
+            <div className="dashboard__chargers">
+                <ChargerList
+                    selectedCharger={selectedCharger}
+                    onSelectCharger={selectCharger}
+                />
+            </div>
+
+            <div className="dashboard__calendar">
+                <ChargingCalendar
+                    key={`${selectedCharger ?? "none"}-${calendarVersion}`}
+                    cleanestWindow={cleanestWindow}
+                    selectedCharger={selectedCharger}
+                    selectedSlots={selectedSlots}
+                    setSelectedSlots={setSelectedSlots}
+                />
+            </div>
+
+            <div className="dashboard__summary">
+                <BookingSummary
+                    selectedCharger={selectedCharger}
+                    selectedSlots={selectedSlots}
+                    onBooked={refreshCalendar}
+                />
+            </div>
+        </div>
+    );
 }

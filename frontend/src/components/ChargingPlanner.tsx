@@ -1,12 +1,8 @@
 import { useState } from "react";
-import "../styles/ChargingPlanner.css";
 import { LoadCleanestWindowData } from "../api/backendApi";
+import { showError } from "../utilities/errorUtils";
 
-export type CleanestWindow = {
-    start: string;
-    end: string;
-    averageCleanEnergy: number;
-};
+import type { CleanestWindow } from "../types/types";
 
 type ChargingPlannerProps = {
     onResult: (result: CleanestWindow | null) => void;
@@ -17,7 +13,7 @@ export default function ChargingPlanner({ onResult }: ChargingPlannerProps) {
 
     return (
         <div>
-            <h2>ChargingPlanner</h2>
+            <h2>Zaplanuj ładowanie</h2>
             <p>Wybierz długość ładowania</p>
             <DurationOption
                 hours={1}
@@ -91,6 +87,7 @@ function FindCleanestWindowButton({
     return (
         <button
             type="button"
+            className="primary-button"
             disabled={selectedHours === null}
             onClick={handleFindCleanestWindow.bind(null, {
                 selectedHours,
@@ -116,7 +113,6 @@ async function handleFindCleanestWindow({
             alert("Nie znaleziono pełnego okna w dostępnych danych.");
         }
     } catch (error) {
-        console.error(error);
-        alert("Nie udało się znaleźć okna. Sprawdź, czy backend działa.");
+        showError(error, "Nie udało się znaleźć najczystszego okna.");
     }
 }
