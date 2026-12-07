@@ -35,7 +35,7 @@ test("Returns reservations for the requested owner", async function (t) {
         start_time: "2030-01-01T10:00:00Z",
         end_time: "2030-01-01T11:00:00Z",
     }];
-    t.mock.method(pool, "query", async function (sql, parameters) {
+    t.mock.method(pool, "query", async function (sql: string, parameters: (string | number)[]) {
         assert.match(String(sql), /reservation\.owner_token\s*=\s*\$1/i);
         assert.deepEqual(parameters, ["owner-1"]);
         return { rows: reservations };
@@ -64,7 +64,7 @@ test("Rejects a missing owner token before querying the database", async functio
 
 test("Only the owner can cancel a reservation", async function (t) {
     let exists = true;
-    t.mock.method(pool, "query", async function (sql, parameters) {
+    t.mock.method(pool, "query", async function (sql: string, parameters: (string | number)[]) {
         assert.match(String(sql), /id\s*=\s*\$1\s+AND\s+owner_token\s*=\s*\$2/i);
         if (parameters[0] === 7 && parameters[1] === "owner-1" && exists) {
             exists = false;
