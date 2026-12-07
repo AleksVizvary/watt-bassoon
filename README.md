@@ -82,7 +82,9 @@ The frontend tests cover charger selection, the calendar, the charging planner, 
 
 The frontend and backend are separate npm workspaces in one repository. Each has its own `package.json`; the root `package.json` contains shared tools and commands. Run `npm install` from the root to install both.
 
-For deployment, configure the backend port and allowed frontend origin, and set `VITE_API_URL` to the deployed backend URL. The current backend configuration is for local development.
+For deployment, the backend reads `PORT` (default: `3000`) and `FRONTEND_URL` (default: `http://localhost:5173`). Set `FRONTEND_URL` to the frontend origin, including `https://` and without a trailing slash. Set `VITE_API_URL` in the frontend build environment to the deployed backend URL.
+
+On Render, leave Root Directory empty, use `npm ci` as the backend Build Command and `node backend/src/server.ts` as the Start Command. Set `NODE_VERSION=26`, `TZ=Europe/London`, `FRONTEND_URL` and the database variables from `backend/.env.example`. Render provides `PORT` automatically.
 
 The cleanest-window algorithm compares consecutive half-hour intervals in the next 48 hours and selects the window with the highest average share of clean energy. It skips incomplete, non-consecutive and past intervals.
 

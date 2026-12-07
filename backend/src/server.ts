@@ -6,14 +6,14 @@ import { getChargers, getChargersDates } from "./chargerQueries.ts";
 import { handleReservationRequest, getMyReservations, deleteMyReservation } from "./reservations.ts";
 
 if (import.meta.main) {
-    createServer(handleRequest).listen(3000, () => {
-        console.log("Backend działa: http://localhost:3000");
+    const port = Number(process.env.PORT ?? 3000);
+    createServer(handleRequest).listen(port, "0.0.0.0", () => {
+        console.log(`Backend działa na porcie ${port}`);
     });
 }
 
 export async function handleRequest(req: IncomingMessage, res: ServerResponse) {
-    // Na czas lokalnej pracy frontend i backend działają na różnych portach.
-    res.setHeader("Access-Control-Allow-Origin", "http://localhost:5173");
+    res.setHeader("Access-Control-Allow-Origin", process.env.FRONTEND_URL ?? "http://localhost:5173");
 
     if (req.method === "OPTIONS") {
         res.setHeader("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS");
