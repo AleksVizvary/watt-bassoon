@@ -41,8 +41,8 @@ export default function Dashboard() {
 
             <div className="dashboard__planner">
                 <ChargingPlanner onResult={setCleanestWindow} />
-                {cleanestWindow && <p>Początek (czas londyński): {new Date(cleanestWindow.start).toLocaleString("pl-PL", { timeZone: "Europe/London", dateStyle: "short", timeStyle: "short" })}</p>}
-                {cleanestWindow && <p>Koniec (czas londyński): {new Date(cleanestWindow.end).toLocaleString("pl-PL", { timeZone: "Europe/London", dateStyle: "short", timeStyle: "short" })}</p>}
+                {cleanestWindow && <p>Początek: {new Date(cleanestWindow.start).toLocaleString("pl-PL", { timeZone: "Europe/London", dateStyle: "short", timeStyle: "short" })}</p>}
+                {cleanestWindow && <p>Koniec: {new Date(cleanestWindow.end).toLocaleString("pl-PL", { timeZone: "Europe/London", dateStyle: "short", timeStyle: "short" })}</p>}
                 {cleanestWindow && <p>Średni udział czystej energii: {cleanestWindow.averageCleanEnergy.toFixed(1)}%</p>}
             </div>
 
