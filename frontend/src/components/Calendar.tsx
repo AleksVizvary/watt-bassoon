@@ -67,7 +67,7 @@ export function Calendar({ cleanestWindow, selectedCharger, selectedSlots, setSe
 
     return (
         <div className="calendar">
-            <h2>Termin ładowania</h2>
+            <div className="calendar-title"><h2>Termin ładowania</h2><p>· Czas brytyjski (UK)</p></div>
             <div className="calendar-legend">
                 <span>Najczystsze okno</span>
                 <span>Twój wybór</span>
