@@ -3,7 +3,6 @@ import { LoadChargersData } from "../api/backendApi";
 import type { Charger } from "../types/types";
 import { showError } from "../utilities/errorUtils";
 
-import "../styles/ChargerList.css";
 
 type ChargerListProps = {
     selectedCharger: number | null;

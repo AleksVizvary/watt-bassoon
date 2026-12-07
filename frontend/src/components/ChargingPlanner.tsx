@@ -1,5 +1,4 @@
 import { useState } from "react";
-import "../styles/ChargingPlanner.css";
 import { LoadCleanestWindowData } from "../api/backendApi";
 import { showError } from "../utilities/errorUtils";
 
