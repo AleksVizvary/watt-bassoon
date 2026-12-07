@@ -89,7 +89,7 @@ TZ=Europe/London node --env-file=backend/.env backend/src/server.ts
 W drugim terminalu uruchom frontend:
 
 ```bash
-npm run dev
+npm --prefix frontend run dev
 ```
 
 Otwórz adres podany przez Vite, zwykle `http://localhost:5173`.

@@ -18,10 +18,7 @@ export async function handleReservationRequest(req: IncomingMessage, res: Server
     const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
     const timezone = /(Z|[+-]\d{2}:\d{2})$/i;
 
-    if (!Number.isInteger(chargerId) || chargerId < 1 ||
-        typeof ownerToken !== "string" || !uuid.test(ownerToken) ||
-        typeof start !== "string" || !timezone.test(start) ||
-        typeof end !== "string" || !timezone.test(end)) {
+    if (!Number.isInteger(chargerId) || chargerId < 1 || typeof ownerToken !== "string" || !uuid.test(ownerToken) || typeof start !== "string" || !timezone.test(start) || typeof end !== "string" || !timezone.test(end)) {
         res.writeHead(400, { "Content-Type": "application/json" });
         res.end(JSON.stringify({ error: "Nieprawidłowe dane rezerwacji." }));
         return;
@@ -31,29 +28,26 @@ export async function handleReservationRequest(req: IncomingMessage, res: Server
     const endTime = Date.parse(end);
     const hours = (endTime - startTime) / (60 * 60 * 1000);
 
-    if (!Number.isFinite(startTime) || !Number.isFinite(endTime) ||
-        startTime < Date.now() || startTime % (30 * 60 * 1000) !== 0 ||
-        !Number.isInteger(hours) || hours < 1 || hours > 6) {
+    if (!Number.isFinite(startTime) || !Number.isFinite(endTime) || startTime < Date.now() || startTime % (30 * 60 * 1000) !== 0 || !Number.isInteger(hours) || hours < 1 || hours > 6) {
         res.writeHead(400, { "Content-Type": "application/json" });
         res.end(JSON.stringify({ error: "Wybierz przyszły termin od 1 do 6 pełnych godzin." }));
         return;
     }
 
     try {
-        const result = await pool.query(
-            "INSERT INTO reservation (charger_id, owner_token, start_time, end_time) VALUES ($1, $2, $3, $4) RETURNING id, charger_id, start_time, end_time",
-            [chargerId, ownerToken, start, end],
-        );
+        const result = await pool.query("INSERT INTO reservation (charger_id, owner_token, start_time, end_time) VALUES ($1, $2, $3, $4) RETURNING id, charger_id, start_time, end_time", [chargerId, ownerToken, start, end]);
         res.writeHead(201, { "Content-Type": "application/json" });
         res.end(JSON.stringify(result.rows[0]));
     } catch (error) {
         if (typeof error === "object" && error !== null && "code" in error) {
-            if (error.code === "23P01") {
+            if (error.code === exclusion_violation) {
+                // Naruszono ograniczenie EXCLUDE
                 res.writeHead(409, { "Content-Type": "application/json" });
                 res.end(JSON.stringify({ error: "Ten termin jest już zajęty." }));
                 return;
             }
-            if (error.code === "23503") {
+            if (error.code === foreign_key_violation) {
+                // Naruszono klucz obcy
                 res.writeHead(400, { "Content-Type": "application/json" });
                 res.end(JSON.stringify({ error: "Nie znaleziono ładowarki." }));
                 return;
@@ -64,6 +58,9 @@ export async function handleReservationRequest(req: IncomingMessage, res: Server
         res.end(JSON.stringify({ error: "Nie udało się zapisać rezerwacji." }));
     }
 }
+
+const exclusion_violation: string = "23P01";
+const foreign_key_violation: string = "23503";
 
 export async function getMyReservations(ownerToken: string) {
     const result = await pool.query(

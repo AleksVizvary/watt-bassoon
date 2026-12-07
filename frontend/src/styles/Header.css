@@ -19,6 +19,11 @@
   z-index: 1000;
   background: rgba(15, 13, 18, .55);
 }
+.header__title p {
+    font-size: .9rem;
+    font-weight: 500;
+    color: var(--text-color);
+}
 
 .reservations-popup {
   position: absolute;
