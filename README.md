@@ -29,7 +29,9 @@ The project has been run locally with Node.js 26.
 Install dependencies:
 
 ```bash
-npm install
+npm ci
+npm --prefix backend ci
+npm --prefix frontend ci
 ```
 
 Create `backend/.env` and `frontend/.env` using the respective `.env.example` files, then fill in the required values.
@@ -57,20 +59,20 @@ Open the address shown in the terminal, usually `http://localhost:5173`.
 Check TypeScript in both applications:
 
 ```bash
-npx tsc -p frontend/tsconfig.json
-npx tsc -p backend/tsconfig.json
+npm --prefix frontend run check
+npm --prefix backend run check
 ```
 
 Frontend:
 
 ```bash
-npx vitest run frontend/tests
+npm --prefix frontend test
 ```
 
 Backend:
 
 ```bash
-node --test backend/tests/findCleanestWindow.test.ts backend/tests/reservations.test.ts backend/tests/myReservations.test.ts
+npm --prefix backend test
 node --env-file=backend/.env --test backend/tests/database.test.ts
 ```
 
@@ -80,7 +82,7 @@ The frontend tests cover charger selection, the calendar, the charging planner, 
 
 ## Design decisions
 
-The frontend and backend are separate npm workspaces in one repository. Each has its own `package.json`; the root `package.json` contains shared tools and commands. Run `npm install` from the root to install both.
+The frontend and backend are independent npm packages, each with its own `package.json`, lockfile and dependencies. Install each package separately. The root package contains Prettier and commands that start or build the frontend.
 
 For deployment, the backend reads `PORT` (default: `3000`) and `FRONTEND_URL` (default: `http://localhost:5173`). Set `FRONTEND_URL` to the frontend origin, including `https://` and without a trailing slash. Set `VITE_API_URL` in the frontend build environment to the deployed backend URL.
 

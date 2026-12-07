@@ -1,13 +1,11 @@
 {
-	"private": true,
-	"workspaces": ["backend", "frontend"],
-	"devDependencies": {
-		"prettier": "3.10.2",
-		"typescript": "^7.0.2"
-	},
-	"scripts": {
-		"dev": "vite frontend",
-		"build": "vite build frontend",
-		"format": "prettier --write \"frontend/**/*.{css,tsx,ts,js,jsx}\""
-	}
+  "private": true,
+  "devDependencies": {
+    "prettier": "3.10.2"
+  },
+  "scripts": {
+    "dev": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "format": "prettier --write \"frontend/**/*.{css,tsx,ts,js,jsx}\""
+  }
 }
