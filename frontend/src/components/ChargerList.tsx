@@ -39,8 +39,8 @@ export default function ChargerList({
     }
     return (
         <div>
-            <h2>ChargerList</h2>
-            <p>Wybierz ładowarkę</p>
+            <h2>Wybierz ładowarkę</h2>
+            <p>Wybierz punkt, aby zobaczyć dostępne terminy.</p>
             {chargerOptions}
         </div>
     );

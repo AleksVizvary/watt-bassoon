@@ -43,6 +43,7 @@ export default function BookingSummary({ selectedCharger, selectedSlots, onBooke
                 <p>Wybierz zakres od 1 do 6 pełnych godzin.</p>
             )}
             <button
+                className="book-button"
                 onClick={book}
                 disabled={selectedCharger === null || !period}
             >

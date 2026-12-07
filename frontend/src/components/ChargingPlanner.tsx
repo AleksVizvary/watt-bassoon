@@ -14,7 +14,7 @@ export default function ChargingPlanner({ onResult }: ChargingPlannerProps) {
 
     return (
         <div>
-            <h2>ChargingPlanner</h2>
+            <h2>Zaplanuj ładowanie</h2>
             <p>Wybierz długość ładowania</p>
             <DurationOption
                 hours={1}
@@ -88,6 +88,7 @@ function FindCleanestWindowButton({
     return (
         <button
             type="button"
+            className="primary-button"
             disabled={selectedHours === null}
             onClick={handleFindCleanestWindow.bind(null, {
                 selectedHours,
