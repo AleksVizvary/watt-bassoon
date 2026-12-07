@@ -57,7 +57,7 @@ npx vitest run frontend/tests
 Backend:
 
 ```bash
-node --test backend/tests/findCleanestWindow.test.ts backend/tests/reservations.test.ts
+node --test backend/tests/findCleanestWindow.test.ts backend/tests/reservations.test.ts backend/tests/myReservations.test.ts
 node --env-file=backend/.env --test backend/tests/database.test.ts
 ```
 
@@ -71,7 +71,7 @@ The frontend and backend are separate applications in one repository.
 
 The cleanest-window algorithm compares consecutive half-hour intervals and selects the window with the highest average share of clean energy. It skips incomplete, non-consecutive and past intervals.
 
-The database uses a PostgreSQL exclusion constraint to prevent overlapping reservations for the same charger, including when multiple requests are handled at the same time. Users can create reservations; viewing and cancelling them are still in progress.
+The database uses a PostgreSQL exclusion constraint to prevent overlapping reservations for the same charger, including when multiple requests are handled at the same time. Users can create, view, and cancel their reservations.
 
 The backend uses the `Europe/London` time zone to calculate the requested date range.
 
