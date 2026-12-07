@@ -14,6 +14,15 @@ export default function Dashboard() {
     const [selectedCharger, setSelectedCharger] = useState<number | null>(null);
     const [selectedSlots, setSelectedSlots] = useState<string[]>([]);
     const [calendarVersion, setCalendarVersion] = useState(0);
+
+    function nextVersion(version: number) {
+        return version + 1;
+    }
+
+    function refreshCalendar() {
+        setSelectedSlots([]);
+        setCalendarVersion(nextVersion);
+    }
     function selectCharger(id: number) {
         if (id === selectedCharger) return;
 
@@ -23,7 +32,7 @@ export default function Dashboard() {
     return (
         <div className="dashboard">
             <div className="dashboard__header">
-                <Header />
+                <Header onReservationChange={refreshCalendar} />
             </div>
 
             <div className="dashboard__energy">
@@ -32,6 +41,8 @@ export default function Dashboard() {
 
             <div className="dashboard__planner">
                 <ChargingPlanner onResult={setCleanestWindow} />
+                {cleanestWindow && <p>Początek (czas londyński): {new Date(cleanestWindow.start).toLocaleString("pl-PL", { timeZone: "Europe/London", dateStyle: "short", timeStyle: "short" })}</p>}
+                {cleanestWindow && <p>Koniec (czas londyński): {new Date(cleanestWindow.end).toLocaleString("pl-PL", { timeZone: "Europe/London", dateStyle: "short", timeStyle: "short" })}</p>}
                 {cleanestWindow && <p>Średni udział czystej energii: {cleanestWindow.averageCleanEnergy.toFixed(1)}%</p>}
             </div>
 
@@ -56,7 +67,7 @@ export default function Dashboard() {
                 <BookingSummary
                     selectedCharger={selectedCharger}
                     selectedSlots={selectedSlots}
-                    onBooked={() => { setSelectedSlots([]); setCalendarVersion((version) => version + 1); }}
+                    onBooked={refreshCalendar}
                 />
             </div>
         </div>
