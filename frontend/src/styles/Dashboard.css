@@ -12,6 +12,12 @@
     "summary summary summary";
 }
 
+.calendar-title {
+    display: flex;
+    align-items: baseline;
+    gap: .5rem;
+}
+
 .dashboard > div { min-width: 0; }
 
 .dashboard > div:not(.dashboard__header) {
@@ -90,7 +96,20 @@
 .calendar-day h3 { margin-bottom: .5rem; }
 .calendar-row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: .25rem; margin-bottom: .25rem; }
 .calendar-slot { background: var(--slot-available); min-width: 0; padding: clamp(.4rem, .8vh, .7rem) 0; border-radius: .3rem; font-size: clamp(.75rem, .75vw, .95rem); }
-.calendar-slot:disabled { color: var(--muted-text); background: var(--unavailable-background); opacity: 1; }
+.calendar-slot:disabled {
+    color: var(--muted-text);
+    background: var(--unavailable-background);
+    border-color: transparent;
+    opacity: 1;
+}
+.calendar-legend span:nth-child(3)::before,
+.calendar-slot.booked:disabled {
+    background: repeating-linear-gradient(
+        135deg,
+        var(--booked-background) 0 3px,
+        var(--border-color) 3px 5px
+    );
+}
 .calendar-slot.cleanest { box-shadow: inset 0 0 0 2px var(--clean-color); }
 .calendar-slot.cleanest:not(:disabled) { background: var(--clean-background); }
 .calendar-slot[aria-pressed="true"]:not(:disabled) { background: var(--selected-background); border-color: var(--accent-color); }

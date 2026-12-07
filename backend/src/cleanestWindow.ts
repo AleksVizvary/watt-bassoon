@@ -11,6 +11,8 @@ export type GenerationSlot = {
 
 export const cleanSources = ["biomass", "nuclear", "hydro", "wind", "solar"];
 
+/** Wyszukuje ciągłe okno ładowania o najwyższym średnim udziale czystej energii
+ * Zwraca null, jeśli nie ma poprawnego okna */
 export async function findCleanestWindow(hours: number, from: string, to: string) {
     if (!Number.isInteger(hours) || hours < 1 || hours > 6) {
         throw new Error("Wybierz od 1 do 6 pełnych godzin.");
@@ -46,6 +48,10 @@ export async function findCleanestWindow(hours: number, from: string, to: string
     return best;
 }
 
+/**
+ * Pobiera półgodzinne przedziały miksu energetycznego
+ * z Carbon Intensity API dla podanego zakresu czasu.
+ */
 export async function fetchGenerationSlots(from: string, to: string) {
     const response = await fetch(
         `https://api.carbonintensity.org.uk/generation/${from}/${to}`,
