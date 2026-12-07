@@ -2,25 +2,37 @@ import { createServer } from "node:http";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { findCleanestWindow } from "./cleanestWindow.ts";
 import { getChargers, getChargersDates } from "./chargerQueries.ts";
-import { handleReservationRequest } from "./reservations.ts";
+import { handleReservationRequest, getMyReservations, deleteMyReservation } from "./reservations.ts";
 
-createServer(handleRequest).listen(3000, () => {
-    console.log("Backend działa: http://localhost:3000");
-});
+if (import.meta.main) {
+    createServer(handleRequest).listen(3000, () => {
+        console.log("Backend działa: http://localhost:3000");
+    });
+}
 
-async function handleRequest(req: IncomingMessage, res: ServerResponse) {
+export async function handleRequest(req: IncomingMessage, res: ServerResponse) {
     // Na czas lokalnej pracy frontend i backend działają na różnych portach.
     res.setHeader("Access-Control-Allow-Origin", "http://localhost:5173");
 
     if (req.method === "OPTIONS") {
-        res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-        res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+        res.setHeader("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS");
+        res.setHeader("Access-Control-Allow-Headers", "Content-Type, X-Owner-Token");
         res.writeHead(204);
         res.end();
         return;
     }
 
     const url = new URL(req.url ?? "/", "http://localhost:3000");
+
+    if (req.method === "GET" && url.pathname === "/api/my-reservations") {
+        await handleMyReservationsRequest(req, res);
+        return;
+    }
+
+    if (req.method === "DELETE" && url.pathname === "/api/my-reservations") {
+        await handleDeleteReservationRequest(req, res, url);
+        return;
+    }
 
     if (req.method === "POST" && url.pathname === "/api/reservations") {
         await handleReservationRequest(req, res);
@@ -44,6 +56,45 @@ async function handleRequest(req: IncomingMessage, res: ServerResponse) {
 
     res.writeHead(404);
     res.end("Nie znaleziono endpointu");
+}
+
+async function handleMyReservationsRequest(req: IncomingMessage, res: ServerResponse) {
+    const ownerToken = req.headers["x-owner-token"];
+    if (typeof ownerToken !== "string" || !ownerToken.trim()) {
+        res.writeHead(400);
+        res.end("Brak identyfikatora użytkownika.");
+        return;
+    }
+
+    try {
+        const reservations = await getMyReservations(ownerToken);
+        res.writeHead(200, { "Content-Type": "application/json" });
+        res.end(JSON.stringify(reservations));
+    } catch (error) {
+        console.error(error);
+        res.writeHead(500);
+        res.end("Nie udało się pobrać rezerwacji.");
+    }
+}
+
+async function handleDeleteReservationRequest(req: IncomingMessage, res: ServerResponse, url: URL) {
+    const ownerToken = req.headers["x-owner-token"];
+    const id = Number(url.searchParams.get("id"));
+    if (typeof ownerToken !== "string" || !ownerToken.trim() || !Number.isInteger(id) || id < 1) {
+        res.writeHead(400);
+        res.end("Nieprawidłowe dane rezerwacji.");
+        return;
+    }
+
+    try {
+        const deleted = await deleteMyReservation(id, ownerToken);
+        res.writeHead(deleted ? 204 : 404);
+        res.end();
+    } catch (error) {
+        console.error(error);
+        res.writeHead(500);
+        res.end("Nie udało się anulować rezerwacji.");
+    }
 }
 
 async function handleChargerRequest(res: ServerResponse<IncomingMessage>) {
