@@ -92,7 +92,6 @@ export default function MyReservations({ onClose, onCancelled }: MyReservationsP
                 </button>
 
                 <h2>Moje rezerwacje</h2>
-                <p>Godziny w czasie londyńskim</p>
 
                 {error && <p>{error}</p>}
                 {reservations === null && error === null && <p>Ładowanie...</p>}
