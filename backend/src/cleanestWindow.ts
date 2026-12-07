@@ -3,13 +3,13 @@ type GenerationSource = {
     perc: number;
 };
 
-type GenerationSlot = {
+export type GenerationSlot = {
     from: string;
     to: string;
     generationmix: GenerationSource[];
 };
 
-const cleanSources = ["biomass", "nuclear", "hydro", "wind", "solar"];
+export const cleanSources = ["biomass", "nuclear", "hydro", "wind", "solar"];
 
 export async function findCleanestWindow(hours: number, from: string, to: string) {
     if (!Number.isInteger(hours) || hours < 1 || hours > 6) {
@@ -46,7 +46,7 @@ export async function findCleanestWindow(hours: number, from: string, to: string
     return best;
 }
 
-async function fetchGenerationSlots(from: string, to: string) {
+export async function fetchGenerationSlots(from: string, to: string) {
     const response = await fetch(
         `https://api.carbonintensity.org.uk/generation/${from}/${to}`,
     );
