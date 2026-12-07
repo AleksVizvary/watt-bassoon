@@ -21,13 +21,13 @@ export default function EnergyMix() {
     if (days === null) return <p>Ładowanie miksu energii...</p>;
     let bestDay = "", bestPercentage = -1;
     for (const day of days) {
-        if (day.complete && day.cleanPercentage !== null && day.cleanPercentage > bestPercentage) {
+        if (day.cleanPercentage !== null && day.cleanPercentage > bestPercentage) {
             bestDay = day.date; bestPercentage = day.cleanPercentage;
         }
     }
     return <div className="energy-mix">
         <h2>Miks energetyczny</h2>
-        <p>{bestDay ? `Najczystszy pełny dzień: ${bestDay}` : "Brak pełnych danych do porównania."}</p>
+        <p>{bestDay ? `Najwyższy udział w dostępnych danych: ${bestDay}` : "Brak danych do porównania."}</p>
         {days.map(function (day, index) { return <section className={day.date === bestDay ? "energy-day best" : "energy-day"} key={day.date}>
             <h3>{["Dziś", "Jutro", "Pojutrze"][index]} — {day.date}</h3>
             {!day.complete && <p className="data-status">Niepełne dane: {day.intervals}/{day.expectedIntervals} przedziałów.</p>}

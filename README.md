@@ -75,7 +75,7 @@ The frontend and backend are separate applications in one repository.
 
 The cleanest-window algorithm compares consecutive half-hour intervals in the next 48 hours and selects the window with the highest average share of clean energy. It skips incomplete, non-consecutive and past intervals.
 
-The daily energy mix is calculated from available half-hour intervals. Incomplete days are marked, and only complete days are compared when choosing the cleanest day.
+The daily energy mix is calculated from available half-hour intervals. Incomplete days are marked, and the cleanest day is chosen using the available data.
 
 The frontend shows request errors to the user and logs their details in the browser console.
 
