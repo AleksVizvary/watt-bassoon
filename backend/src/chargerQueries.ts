@@ -1,6 +1,6 @@
 import { pool } from "../db/database.ts";
 
-export async function getChargers() {
+export async function getChargersList() {
     const result = await pool.query("SELECT * FROM charger");
 
     return result.rows;

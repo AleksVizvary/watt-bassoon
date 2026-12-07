@@ -3,6 +3,7 @@ import type { GenerationSlot } from "./cleanestWindow.ts";
 
 const halfHour = 30 * 60 * 1000;
 
+/** Oblicza miks energetyczny dla trzech dni, wedlug czasu brytyjskiego. */
 export async function getEnergyMix() {
     const start = new Date();
     start.setHours(0, 0, 0, 0);
@@ -98,3 +99,4 @@ function calculateDay(slots: GenerationSlot[], sourceNames: string[], start: Dat
         expectedIntervals,
     };
 }
+

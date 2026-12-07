@@ -2,7 +2,7 @@ import { createServer } from "node:http";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { findCleanestWindow } from "./cleanestWindow.ts";
 import { getEnergyMix } from "./energyMix.ts";
-import { getChargers, getChargersDates } from "./chargerQueries.ts";
+import { getChargersList, getChargersDates } from "./chargerQueries.ts";
 import { handleReservationRequest, getMyReservations, deleteMyReservation } from "./reservations.ts";
 
 if (import.meta.main) {
@@ -77,7 +77,7 @@ async function handleMyReservationsRequest(req: IncomingMessage, res: ServerResp
         res.writeHead(200, { "Content-Type": "application/json" });
         res.end(JSON.stringify(reservations));
     } catch (error) {
-        console.error(error);
+        console.error("Error fetching reservations:", error);
         res.writeHead(500);
         res.end("Nie udało się pobrać rezerwacji.");
     }
@@ -97,7 +97,7 @@ async function handleDeleteReservationRequest(req: IncomingMessage, res: ServerR
         res.writeHead(deleted ? 204 : 404);
         res.end();
     } catch (error) {
-        console.error(error);
+        console.error("Error fetching chargers:", error);
         res.writeHead(500);
         res.end("Nie udało się anulować rezerwacji.");
     }
@@ -109,7 +109,7 @@ async function handleEnergyMixRequest(res: ServerResponse) {
         res.writeHead(200, { "Content-Type": "application/json" });
         res.end(JSON.stringify(days));
     } catch (error) {
-        console.error(error);
+        console.error("Error fetching energy mix:", error);
         res.writeHead(500, { "Content-Type": "application/json" });
         res.end(JSON.stringify({ error: "Nie udało się pobrać miksu energii." }));
     }
@@ -117,7 +117,7 @@ async function handleEnergyMixRequest(res: ServerResponse) {
 
 async function handleChargerRequest(res: ServerResponse<IncomingMessage>) {
     try {
-        const chargers = await getChargers();
+        const chargers = await getChargersList();
 
         res.writeHead(200, { "Content-Type": "application/json" });
         res.end(JSON.stringify(chargers));
@@ -141,7 +141,7 @@ async function handleChargerDatesRequest(
         res.writeHead(200, { "Content-Type": "application/json" });
         res.end(JSON.stringify(chargers_dates));
     } catch (error) {
-        console.error(error);
+        console.error("Error fetching charger availability:", error);
 
         res.writeHead(500, { "Content-Type": "application/json" });
         res.end(
@@ -172,7 +172,7 @@ async function handleCleanestDayRequest(
         res.writeHead(200, { "Content-Type": "application/json" });
         res.end(JSON.stringify(result));
     } catch (error) {
-        console.error(error);
+        console.error("Error finding cleanest window:", error);
         res.writeHead(500, { "Content-Type": "application/json" });
         res.end(JSON.stringify({ error: "Nie udało się obliczyć okna." }));
     }

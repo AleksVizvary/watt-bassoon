@@ -46,6 +46,7 @@ export async function handleReservationRequest(req: IncomingMessage, res: Server
                 res.end(JSON.stringify({ error: "Ten termin jest już zajęty." }));
                 return;
             }
+
             if (error.code === foreign_key_violation) {
                 // Naruszono klucz obcy
                 res.writeHead(400, { "Content-Type": "application/json" });
@@ -53,7 +54,7 @@ export async function handleReservationRequest(req: IncomingMessage, res: Server
                 return;
             }
         }
-        console.error(error);
+        console.error("Error creating reservation:", error);
         res.writeHead(500, { "Content-Type": "application/json" });
         res.end(JSON.stringify({ error: "Nie udało się zapisać rezerwacji." }));
     }
