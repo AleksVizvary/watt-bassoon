@@ -64,3 +64,32 @@ export async function handleReservationRequest(req: IncomingMessage, res: Server
         res.end(JSON.stringify({ error: "Nie udało się zapisać rezerwacji." }));
     }
 }
+
+export async function getMyReservations(ownerToken: string) {
+    const result = await pool.query(
+        `SELECT
+            reservation.id,
+            charger.name,
+            charger.location,
+            reservation.start_time,
+            reservation.end_time
+        FROM reservation
+        JOIN charger ON reservation.charger_id = charger.id
+        WHERE reservation.owner_token = $1
+        ORDER BY reservation.start_time`,
+        [ownerToken],
+    );
+
+    return result.rows;
+}
+
+export async function deleteMyReservation(id: number, ownerToken: string) {
+    const result = await pool.query(
+        `DELETE FROM reservation
+        WHERE id = $1 AND owner_token = $2
+        RETURNING id`,
+        [id, ownerToken],
+    );
+
+    return result.rows.length > 0;
+}
