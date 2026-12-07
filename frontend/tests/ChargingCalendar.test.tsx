@@ -47,9 +47,9 @@ test("Highlights the slots inside the cleanest window", async function () {
     const slot1030 = screen.getAllByRole("button", { name: "10:30" })[0];
     const slot1100 = screen.getAllByRole("button", { name: "11:00" })[0];
 
-    expect(slot1000.style.backgroundColor).toBe("lightgreen");
-    expect(slot1030.style.backgroundColor).toBe("lightgreen");
-    expect(slot1100.style.backgroundColor).toBe("white");
+    expect(slot1000.classList.contains("cleanest")).toBe(true);
+    expect(slot1030.classList.contains("cleanest")).toBe(true);
+    expect(slot1100.classList.contains("cleanest")).toBe(false);
 });
 
 test("Does not highlight any slots when there is no cleanest window", async function () {
@@ -58,7 +58,7 @@ test("Does not highlight any slots when there is no cleanest window", async func
     const futureSlot = screen.getAllByRole("button", { name: "10:00" })[0] as HTMLButtonElement;
     expect(futureSlot.disabled).toBe(false);
     for (const slot of screen.getAllByRole("button")) {
-        expect(slot.style.backgroundColor).not.toBe("lightgreen");
+        expect(slot.classList.contains("cleanest")).toBe(false);
     }
 });
 
@@ -73,9 +73,9 @@ test("Highlights slots when the cleanest window crosses midnight", async functio
     const tomorrow0000 = screen.getAllByRole("button", { name: "00:00" })[1];
     const tomorrow0030 = screen.getAllByRole("button", { name: "00:30" })[1];
 
-    expect(today2330.style.backgroundColor).toBe("lightgreen");
-    expect(tomorrow0000.style.backgroundColor).toBe("lightgreen");
-    expect(tomorrow0030.style.backgroundColor).toBe("white");
+    expect(today2330.classList.contains("cleanest")).toBe(true);
+    expect(tomorrow0000.classList.contains("cleanest")).toBe(true);
+    expect(tomorrow0030.classList.contains("cleanest")).toBe(false);
 });
 
 test("Loads booked dates for the selected charger", async function () {
@@ -108,7 +108,7 @@ test("Marks booked slots and prevents selecting them", async function () {
 
     const booked = screen.getAllByRole("button", { name: "10:00" })[0] as HTMLButtonElement;
     const available = screen.getAllByRole("button", { name: "11:00" })[0] as HTMLButtonElement;
-    expect(booked.style.backgroundColor).toBe("salmon");
+    expect(booked.classList.contains("booked")).toBe(true);
     expect(booked.disabled).toBe(true);
     expect(available.disabled).toBe(false);
     fireEvent.click(booked);
@@ -128,16 +128,16 @@ test("Only selects adjacent slots and removes them from the ends", async functio
 
     fireEvent.click(slot1000);
     fireEvent.click(slot1100);
-    expect(slot1100.style.backgroundColor).toBe("white");
+    expect(slot1100.getAttribute("aria-pressed")).toBe("false");
     fireEvent.click(slot1030);
     fireEvent.click(slot1100);
-    expect(slot1100.style.backgroundColor).toBe("lightblue");
+    expect(slot1100.getAttribute("aria-pressed")).toBe("true");
 
     fireEvent.click(slot1030);
-    expect(slot1030.style.backgroundColor).toBe("lightblue");
+    expect(slot1030.getAttribute("aria-pressed")).toBe("true");
     fireEvent.click(slot1100);
-    expect(slot1100.style.backgroundColor).toBe("white");
-    expect(slot1000.style.backgroundColor).toBe("lightblue");
+    expect(slot1100.getAttribute("aria-pressed")).toBe("false");
+    expect(slot1000.getAttribute("aria-pressed")).toBe("true");
 });
 
 test("Does not select more than six hours", async function () {
@@ -149,6 +149,6 @@ test("Does not select more than six hours", async function () {
     }
     const next = screen.getAllByRole("button", { name: "16:00" })[0];
     fireEvent.click(next);
-    expect(next.style.backgroundColor).toBe("white");
-    expect(screen.getAllByRole("button", { name: "15:30" })[0].style.backgroundColor).toBe("lightblue");
+    expect(next.getAttribute("aria-pressed")).toBe("false");
+    expect(screen.getAllByRole("button", { name: "15:30" })[0].getAttribute("aria-pressed")).toBe("true");
 });

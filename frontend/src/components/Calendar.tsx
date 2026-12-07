@@ -67,8 +67,15 @@ export function Calendar({ cleanestWindow, selectedCharger, selectedSlots, setSe
     const days = ["Dziś", "Jutro", "Pojutrze"];
 
     return (
-        <div>
+        <div className="calendar">
             <h2>Termin ładowania</h2>
+            <div className="calendar-legend">
+                <span>Najczystsze okno</span>
+                <span>Twój wybór</span>
+                <span>Zajęte</span>
+                <span>Niedostępne</span>
+                <span>Wolne</span>
+            </div>
             {days.map((name, dayIndex) => {
                 const date = addDays(today, dayIndex);
                 return (
@@ -114,20 +121,14 @@ function CalendarDay({ name, date, cleanestSlots, bookedSlots, selectedSlots, on
         const hour = Math.floor(slot / 2);
         const minute = slot % 2 === 0 ? "00" : "30";
 
-        let color = "white";
-
-        if (disabled && !booked) color = "lightgray";
-        if (cleanestSlots.has(key) && !disabled) color = "lightgreen";
-        if (selectedSlots.includes(key) && !disabled) color = "lightblue";
-        if (booked) color = "salmon";
-
         return (
             <button
                 key={key}
                 type="button"
+                className={`calendar-slot${booked ? " booked" : ""}${cleanestSlots.has(key) ? " cleanest" : ""}`}
+                aria-pressed={selectedSlots.includes(key) && !disabled}
                 disabled={disabled}
                 onClick={() => onSelectSlot(key)}
-                style={{ backgroundColor: color, outline: cleanestSlots.has(key) ? "2px solid green" : undefined, outlineOffset: "-2px" }}
             >
                 {String(hour).padStart(2, "0")}:{minute}
             </button>
@@ -142,11 +143,11 @@ function CalendarDay({ name, date, cleanestSlots, bookedSlots, selectedSlots, on
             slots.push(createSlot(slot));
         }
 
-        rows.push(<div key={row}>{slots}</div>);
+        rows.push(<div className="calendar-row" key={row}>{slots}</div>);
     }
 
     return (
-        <div>
+        <div className="calendar-day">
             <h3>{name}</h3>
             {rows}
         </div>
