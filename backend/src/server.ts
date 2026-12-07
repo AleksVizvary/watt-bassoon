@@ -1,6 +1,7 @@
 import { createServer } from "node:http";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { findCleanestWindow } from "./cleanestWindow.ts";
+import { getEnergyMix } from "./energyMix.ts";
 import { getChargers, getChargersDates } from "./chargerQueries.ts";
 import { handleReservationRequest, getMyReservations, deleteMyReservation } from "./reservations.ts";
 
@@ -46,6 +47,11 @@ export async function handleRequest(req: IncomingMessage, res: ServerResponse) {
 
     if (req.method === "GET" && url.pathname === "/api/chargers") {
         await handleChargerRequest(res);
+        return;
+    }
+
+    if (req.method === "GET" && url.pathname === "/api/energy-mix") {
+        await handleEnergyMixRequest(res);
         return;
     }
 
@@ -97,6 +103,18 @@ async function handleDeleteReservationRequest(req: IncomingMessage, res: ServerR
     }
 }
 
+async function handleEnergyMixRequest(res: ServerResponse) {
+    try {
+        const days = await getEnergyMix();
+        res.writeHead(200, { "Content-Type": "application/json" });
+        res.end(JSON.stringify(days));
+    } catch (error) {
+        console.error(error);
+        res.writeHead(500, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ error: "Nie udało się pobrać miksu energii." }));
+    }
+}
+
 async function handleChargerRequest(res: ServerResponse<IncomingMessage>) {
     try {
         const chargers = await getChargers();
@@ -145,8 +163,9 @@ async function handleCleanestDayRequest(
     }
 
     try {
-        // Działa w czasie brytyjskim, jeśli uruchomimy Node z TZ=Europe/London.
-        const { from, to } = NowPlusTwoDays();
+        const now = new Date();
+        const from = now.toISOString().slice(0, 16) + "Z";
+        const to = new Date(now.getTime() + 48 * 60 * 60 * 1000).toISOString().slice(0, 16) + "Z";
 
         const result = await findCleanestWindow(hours, from, to);
 
