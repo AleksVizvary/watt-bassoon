@@ -57,7 +57,6 @@ To prosty sposób przypisania rezerwacji do użytkownika bez zakładania konta. 
 | `backend/db/` | Połączenie z bazą i skrypt inicjalizujący |
 | `backend/tests/` | Testy backendu i odczytu bazy |
 | `docs/` | Opisy błędów, diagramy, makieta i zrzuty ekranu |
-| Główny `package.json` | Prettier oraz komendy uruchamiania i budowania frontendu |
 
 Frontend i backend są niezależnymi pakietami npm. Każdy ma własny `package.json` i `package-lock.json`, dzięki czemu można je osobno instalować i wdrażać.
 
@@ -68,7 +67,6 @@ Wymagane są Node.js 26, npm oraz baza PostgreSQL obsługująca połączenia SSL
 W głównym katalogu repozytorium:
 
 ```bash
-npm ci
 npm --prefix backend ci
 npm --prefix frontend ci
 
@@ -150,10 +148,10 @@ node --env-file=backend/.env --test backend/tests/database.test.ts
 
 Jeden test backendu korzysta z rzeczywistego API energetycznego i wymaga dostępu do internetu. Test bazy wymaga poprawnych danych połączenia.
 
-Zbudowanie frontendu:
+Zbudowanie frontendu z głównego katalogu:
 
 ```bash
-npm run build
+npm --prefix frontend run build
 ```
 
 ## Wdrożenie
